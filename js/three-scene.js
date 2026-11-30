@@ -2,7 +2,7 @@
 class HeroScene {
   constructor() {
     this.canvas = document.getElementById("three-canvas");
-    if (!this.canvas) return;
+    if (!this.canvas || typeof THREE === "undefined") return;
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(
@@ -17,11 +17,15 @@ class HeroScene {
       antialias: true,
     });
 
+    this.group = new THREE.Group();
     this.particles = null;
     this.mouseX = 0;
     this.mouseY = 0;
     this.targetX = 0;
     this.targetY = 0;
+    this.reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     this.init();
   }
@@ -56,25 +60,59 @@ class HeroScene {
     geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
     const material = new THREE.PointsMaterial({
-      size: isMobile ? 0.02 : 0.03,
+      size: isMobile ? 0.035 : 0.045,
+      map: this.createParticleTexture(),
       vertexColors: true,
       transparent: true,
-      opacity: 0.6,
+      depthWrite: false,
+      opacity: 0.75,
     });
 
     this.particles = new THREE.Points(geometry, material);
-    this.scene.add(this.particles);
+    this.group.add(this.particles);
+    this.scene.add(this.group);
 
     this.camera.position.z = 3;
 
-    window.addEventListener("mousemove", (e) => this.onMouseMove(e));
     window.addEventListener("resize", () => this.onWindowResize());
+
+    if (this.reducedMotion) {
+      this.renderer.render(this.scene, this.camera);
+      return;
+    }
+
+    // Mouse parallax lives on the wrapper group so it never fights the
+    // steady self-rotation of the particle cloud.
+    window.addEventListener("mousemove", (e) => this.onMouseMove(e));
 
     this.animate();
   }
 
-  onMouseMove(e) {
-    this.mouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+  createParticleTexture() {
+    const size = 64;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+
+    const ctx = canvas.getContext("2d");
+    const gradient = ctx.createRadialGradient(
+      size / 2,
+      size / 2,
+      0,
+      size / 2,
+      size / 2,
+      size / 2,
+    );
+    gradient.addColorStop(0, "rgba(255,255,255,1)");
+    gradient.addColorStop(0.45, "rgba(255,255,255,0.7)");
+    gradient.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, size, size);
+
+    return new THREE.CanvasTexture(canvas);
+  }
+
+  onMouseMove(e) {    this.mouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
     this.mouseY = (e.clientY / window.innerHeight - 0.5) * 0.5;
   }
 
@@ -90,14 +128,12 @@ class HeroScene {
     this.targetX += (this.mouseX - this.targetX) * 0.05;
     this.targetY += (this.mouseY - this.targetY) * 0.05;
 
-    if (this.particles) {
-      this.particles.rotation.y += 0.001;
-      this.particles.rotation.x += 0.0005;
+    this.group.rotation.y += (this.targetX - this.group.rotation.y) * 0.05;
+    this.group.rotation.x += (-this.targetY - this.group.rotation.x) * 0.05;
 
-      this.particles.rotation.y +=
-        (this.targetX - this.particles.rotation.y) * 0.05;
-      this.particles.rotation.x +=
-        (-this.targetY - this.particles.rotation.x) * 0.05;
+    if (this.particles) {
+      this.particles.rotation.y += 0.0006;
+      this.particles.rotation.x += 0.0003;
     }
 
     this.renderer.render(this.scene, this.camera);

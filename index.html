@@ -2,14 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>Ibrahim Hassan | Full-Stack Developer</title>
     <meta
       name="description"
       content="Portfolio of Ibrahim Hassan Abdelstar, Full-Stack Developer specializing in Python, Django, Web Development, and Telegram Bots with 2 years of freelance experience."
     />
+    <meta name="author" content="Ibrahim Hassan Abdelstar" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#08080a" />
+    <meta name="color-scheme" content="dark" />
 
     <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ibrahim Hassan Portfolio" />
     <meta
       property="og:title"
       content="Ibrahim Hassan Abdelstar | Full-Stack Developer"
@@ -18,12 +27,31 @@
       property="og:description"
       content="Full-Stack Developer specializing in Python, Django, Telegram Bots, and E-Commerce Solutions."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ibrahim Hassan Abdelstar — Full-Stack Developer" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Ibrahim Hassan Abdelstar | Full-Stack Developer"
+    />
+    <meta
+      name="twitter:description"
+      content="Full-Stack Developer specializing in Python, Django, Telegram Bots, and E-Commerce Solutions."
+    />
+    <meta name="twitter:image" content="images/og-cover.png" />
+    <meta name="twitter:image:alt" content="Ibrahim Hassan Abdelstar — Full-Stack Developer" />
+
+    <!-- Icons -->
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
 
     <!-- CSS -->
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
-    <link rel="shortcut icon" href="images/icone.png" type="image/x-icon">
 
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,28 +65,58 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
     />
 
-    <!-- Dependencies (GSAP & Three.js via CDN) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ibrahim Hassan Abdelstar",
+        "jobTitle": "Full-Stack Developer",
+        "email": "mailto:Himainfo01@gmail.com",
+        "telephone": "+201029570139",
+        "description": "Full-Stack Developer with 2 years of freelance experience building web applications, backend systems, Telegram bots, and e-commerce solutions.",
+        "knowsAbout": [
+          "Python",
+          "Django",
+          "REST APIs",
+          "JavaScript",
+          "React.js",
+          "PostgreSQL",
+          "MongoDB",
+          "Telegram Bot Development"
+        ],
+        "knowsLanguage": ["Arabic", "English"]
+      }
+    </script>
+
+    <noscript>
+      <style>
+        .preloader {
+          display: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <!-- Custom Cursor -->
-    <div class="cursor-dot" id="cursor-dot"></div>
-    <div class="cursor-follower" id="cursor-follower"></div>
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+    <div
+      class="cursor-follower"
+      id="cursor-follower"
+      aria-hidden="true"
+    ></div>
 
     <!-- Preloader Muted & Modern -->
     <div class="preloader" id="preloader">
       <div class="preloader-content">
         <div class="preloader-brand">
           <div class="brand-avatar">
-            <i class="bi bi-terminal-fill"></i>
+            <i class="bi bi-terminal-fill" aria-hidden="true"></i>
           </div>
           <div class="brand-text">
             <span class="greeting">WELCOME TO MY PORTFOLIO</span>
-            <h2 class="developer-name">
-              IBRAHIM HASSAN ..<span class="dot">.</span>
-            </h2>
+            <div class="developer-name">
+              IBRAHIM HASSAN<span class="dot">.</span>
+            </div>
           </div>
         </div>
 
@@ -76,9 +134,9 @@
     <canvas id="three-canvas"></canvas>
 
     <!-- Navigation -->
-    <nav class="navbar" id="navbar">
+    <nav class="navbar" id="navbar" aria-label="Main navigation">
       <div class="nav-container">
-        <a href="#hero" class="nav-logo">My Portfolio<span>.</span></a>
+        <a href="#hero" class="nav-logo">Ibrahim Hassan<span>.</span></a>
         <ul class="nav-links">
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#skills" class="nav-link">Skills</a></li>
@@ -89,7 +147,9 @@
         <button
           class="menu-toggle"
           id="menu-toggle"
-          aria-label="Toggle Navigation"
+          aria-label="Toggle navigation menu"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
         >
           <span></span>
           <span></span>
@@ -98,7 +158,7 @@
     </nav>
 
     <!-- Mobile Overlay Navigation -->
-    <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
       <div class="mobile-menu-links">
         <a href="#about" class="mobile-nav-link">About Me</a>
         <a href="#skills" class="mobile-nav-link">Skills</a>
@@ -144,23 +204,23 @@
             <div class="profile-image-container">
               <img
                 src="images/me.jpg"
-                alt="Ibrahim Hassan"
+                alt="Ibrahim Hassan Abdelstar"
                 class="profile-img"
-                onerror="
-                  this.src =
-                    'https://via.placeholder.com/400x500/121216/00e5ff?text=Ibrahim+Hassan'
-                "
+                width="928"
+                height="1141"
+                decoding="async"
               />
             </div>
             <div class="profile-card-badge">
-              <i class="bi bi-code-slash"></i> FULL-STACK DEVELOPER
-              <i class="bi bi-code-slash"></i>
+              <i class="bi bi-code-slash" aria-hidden="true"></i> FULL-STACK
+              DEVELOPER
+              <i class="bi bi-code-slash" aria-hidden="true"></i>
             </div>
           </div>
         </div>
       </div>
 
-      <a href="#about" class="scroll-indicator" aria-label="Scroll Down">
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About">
         <span class="mouse"><span class="wheel"></span></span>
         <span class="scroll-text">Scroll to explore</span>
       </a>
@@ -295,7 +355,15 @@
     </section>
 
     <!-- Project Detail Modal -->
-    <div class="modal-overlay" id="project-modal" aria-hidden="true">
+    <div
+      class="modal-overlay"
+      id="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Project details"
+      aria-hidden="true"
+      inert
+    >
       <div class="modal-container">
         <button class="modal-close" id="modal-close" aria-label="Close modal">
           &times;
@@ -356,6 +424,11 @@
         </p>
       </div>
     </footer>
+
+    <!-- Dependencies (GSAP & Three.js via CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
     <!-- Custom Scripts -->
     <script src="js/data.js"></script>

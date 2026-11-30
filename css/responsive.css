@@ -25,6 +25,19 @@
     order: -1; /* يظهر كارت الصورة قبل النصوص في التابلت والموبايل */
   }
 
+  .availability-badge {
+    display: inline-block;
+    text-align: center;
+    line-height: 1.7;
+    padding: 8px 18px;
+  }
+
+  .availability-badge .badge-dot {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 8px 2px 0;
+  }
+
   .about-grid {
     grid-template-columns: 1fr;
   }
@@ -65,12 +78,26 @@
     padding: 25px;
   }
 
+  .project-header {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+
   .project-number {
     display: none;
   }
 
   .contact-wrapper {
     padding: 50px 20px;
+  }
+
+  .contact-details {
+    margin-bottom: 40px;
+  }
+
+  .contact-link-large {
+    word-break: break-word;
   }
 
   .footer-content {
@@ -82,6 +109,18 @@
   .cursor-dot,
   .cursor-follower {
     display: none !important;
+  }
+
+  .preloader-content {
+    padding: 30px 26px;
+    gap: 20px;
+    width: calc(100% - 32px);
+    max-width: 360px;
+  }
+
+  .preloader-bar {
+    width: 100%;
+    max-width: 240px;
   }
 }
 
@@ -106,6 +145,27 @@
   .hero-actions .btn {
     width: 100%;
     justify-content: center;
+  }
+
+  .mobile-nav-link {
+    font-size: 1.6rem;
+  }
+
+  .brand-avatar {
+    width: 60px;
+    height: 68px;
+  }
+
+  .brand-text .developer-name {
+    font-size: 1.1rem;
+  }
+
+  .contact-cta-title {
+    font-size: 1.85rem;
+  }
+
+  .contact-link-large {
+    font-size: 1.05rem;
   }
 }
 

@@ -1,17 +1,34 @@
 // GSAP Animation Controller
 class AnimationController {
   constructor() {
-    gsap.registerPlugin(ScrollTrigger);
+    if (typeof gsap === "undefined") return;
+
+    if (typeof ScrollTrigger !== "undefined") {
+      gsap.registerPlugin(ScrollTrigger);
+    }
+
+    this.reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
     this.initPreloader();
   }
 
   initPreloader() {
-    const progress = document.getElementById("preloader-progress");
     const preloader = document.getElementById("preloader");
+    const progress = document.getElementById("preloader-progress");
+    if (!preloader || !progress) return;
+
+    if (this.reducedMotion) {
+      preloader.style.display = "none";
+      this.initHeroAnimations();
+      this.initScrollAnimations();
+      return;
+    }
 
     gsap.to(progress, {
       width: "100%",
-      duration: 2.5,
+      duration: 1.4,
       ease: "power2.inOut",
       onComplete: () => {
         gsap.to(preloader, {
@@ -20,6 +37,7 @@ class AnimationController {
           ease: "power2.out",
           onComplete: () => {
             preloader.style.display = "none";
+            gsap.set(preloader, { clearProps: "opacity" });
             this.initHeroAnimations();
             this.initScrollAnimations();
           },
@@ -29,6 +47,8 @@ class AnimationController {
   }
 
   initHeroAnimations() {
+    if (this.reducedMotion) return;
+
     const tl = gsap.timeline();
 
     tl.from(".availability-badge", {
@@ -90,6 +110,18 @@ class AnimationController {
   }
 
   initScrollAnimations() {
+    // Navbar background toggle (plain listener: does not depend on GSAP ranges)
+    const navbar = document.getElementById("navbar");
+    if (navbar) {
+      const updateNavbar = () => {
+        navbar.classList.toggle("scrolled", window.scrollY > 50);
+      };
+      updateNavbar();
+      window.addEventListener("scroll", updateNavbar, { passive: true });
+    }
+
+    if (this.reducedMotion || typeof ScrollTrigger === "undefined") return;
+
     // Fade-in reveal for general section elements
     gsap.utils.toArray(".reveal-on-scroll").forEach((el) => {
       gsap.from(el, {
@@ -103,19 +135,6 @@ class AnimationController {
         duration: 0.8,
         ease: "power3.out",
       });
-    });
-
-    // Navbar Scroll Background Toggle
-    ScrollTrigger.create({
-      start: "top -50",
-      onUpdate: (self) => {
-        const navbar = document.getElementById("navbar");
-        if (self.direction === 1 || window.scrollY > 50) {
-          navbar.classList.add("scrolled");
-        } else {
-          navbar.classList.remove("scrolled");
-        }
-      },
     });
   }
 }
