@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zikoishere01.github.io/Porto/sitemap.xml
+Sitemap: https://ibrahim-portfolio-wlk9.onrender.com/sitemap.xml
