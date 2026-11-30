@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   safe(initPreloaderFallback);
+  safe(initPreloaderScrollLock);
   safe(initCursor);
   safe(initMagneticButtons);
   safe(initMobileMenu);
@@ -39,6 +40,24 @@ function initPreloaderFallback() {
       preloader.style.display = "none";
     }
   }, 5000);
+}
+
+// Keep the page from scrolling underneath the intro until it finishes.
+function initPreloaderScrollLock() {
+  const preloader = document.getElementById("preloader");
+  if (!preloader) return;
+
+  const unlock = () => {
+    if (preloader.style.display === "none") {
+      document.documentElement.classList.remove("preloader-locked");
+      observer.disconnect();
+    }
+  };
+
+  document.documentElement.classList.add("preloader-locked");
+  const observer = new MutationObserver(unlock);
+  observer.observe(preloader, { attributes: true, attributeFilter: ["style"] });
+  unlock();
 }
 
 function renderSkills() {

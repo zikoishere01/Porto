@@ -109,28 +109,42 @@
       aria-hidden="true"
     ></div>
 
-    <!-- Preloader Muted & Modern -->
-    <div class="preloader" id="preloader">
+    <!-- Preloader -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-curtain preloader-curtain--left"></div>
+      <div class="preloader-curtain preloader-curtain--right"></div>
+      <div class="preloader-fx"></div>
+
+      <div class="preloader-corner preloader-corner--tl">
+        IH<span>.</span>
+      </div>
+      <div class="preloader-corner preloader-corner--tr">Portfolio / 2026</div>
+      <div class="preloader-corner preloader-corner--bl">
+        Full-Stack Developer
+      </div>
+      <div class="preloader-corner preloader-corner--br">Remote</div>
+
       <div class="preloader-content">
-        <div class="preloader-brand">
-          <div class="brand-avatar">
-            <i class="bi bi-terminal-fill" aria-hidden="true"></i>
-          </div>
-          <div class="brand-text">
-            <span class="greeting">WELCOME TO MY PORTFOLIO</span>
-            <div class="developer-name">
-              IBRAHIM HASSAN<span class="dot">.</span>
-            </div>
-          </div>
+        <span class="preloader-kicker">Welcome to my portfolio</span>
+
+        <div class="preloader-name">
+          <span class="line"><span class="line-inner">Ibrahim</span></span>
+          <span class="line"
+            ><span class="line-inner outline"
+              >Hassan<span class="dot">.</span></span
+            ></span
+          >
         </div>
 
+        <div class="preloader-progress-row">
+          <span class="preloader-status" id="preloader-status"
+            >Initializing environment</span
+          >
+          <span class="preloader-pct" id="preloader-pct">0%</span>
+        </div>
         <div class="preloader-bar">
           <div class="preloader-progress" id="preloader-progress"></div>
         </div>
-
-        <span class="status-tag"
-          ><span class="pulse-dot"></span> INITIALIZING ENVIRONMENT...</span
-        >
       </div>
     </div>
 
