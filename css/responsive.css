@@ -112,42 +112,15 @@
   }
 
   .preloader-content {
-    width: min(420px, 88vw);
+    padding: 30px 26px;
+    gap: 20px;
+    width: calc(100% - 32px);
+    max-width: 360px;
   }
 
-  .preloader-corner {
-    font-size: 0.6rem;
-    letter-spacing: 0.2em;
-  }
-
-  .preloader-corner--tl {
-    top: 22px;
-    left: 22px;
-    font-size: 1rem;
-  }
-
-  .preloader-corner--tr {
-    top: 25px;
-    right: 22px;
-  }
-
-  .preloader-corner--bl {
-    bottom: 22px;
-    left: 22px;
-  }
-
-  .preloader-corner--br {
-    bottom: 22px;
-    right: 22px;
-  }
-
-  .preloader-name {
-    margin: 18px 0 26px;
-    font-size: clamp(2.3rem, 13vw, 3.6rem);
-  }
-
-  .preloader-progress-row {
-    gap: 10px;
+  .preloader-bar {
+    width: 100%;
+    max-width: 240px;
   }
 }
 
@@ -176,6 +149,15 @@
 
   .mobile-nav-link {
     font-size: 1.6rem;
+  }
+
+  .brand-avatar {
+    width: 60px;
+    height: 68px;
+  }
+
+  .brand-text .developer-name {
+    font-size: 1.1rem;
   }
 
   .contact-cta-title {

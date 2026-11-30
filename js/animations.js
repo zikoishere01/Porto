@@ -1,11 +1,7 @@
 // GSAP Animation Controller
 class AnimationController {
   constructor() {
-    if (typeof gsap === "undefined") {
-      const preloader = document.getElementById("preloader");
-      if (preloader) preloader.style.display = "none";
-      return;
-    }
+    if (typeof gsap === "undefined") return;
 
     if (typeof ScrollTrigger !== "undefined") {
       gsap.registerPlugin(ScrollTrigger);
@@ -20,7 +16,8 @@ class AnimationController {
 
   initPreloader() {
     const preloader = document.getElementById("preloader");
-    if (!preloader) return;
+    const progress = document.getElementById("preloader-progress");
+    if (!preloader || !progress) return;
 
     if (this.reducedMotion) {
       preloader.style.display = "none";
@@ -29,78 +26,24 @@ class AnimationController {
       return;
     }
 
-    const progress = document.getElementById("preloader-progress");
-    const pctEl = document.getElementById("preloader-pct");
-    const statusEl = document.getElementById("preloader-status");
-    const content = preloader.querySelector(".preloader-content");
-    const fx = preloader.querySelector(".preloader-fx");
-    const corners = preloader.querySelectorAll(".preloader-corner");
-    const curtainLeft = preloader.querySelector(".preloader-curtain--left");
-    const curtainRight = preloader.querySelector(".preloader-curtain--right");
-
-    if (!progress || !content || !curtainLeft || !curtainRight) {
-      preloader.style.display = "none";
-      this.initHeroAnimations();
-      this.initScrollAnimations();
-      return;
-    }
-
-    const setStatus = (text) => {
-      if (!statusEl) return;
-      statusEl.textContent = text;
-      gsap.fromTo(
-        statusEl,
-        { opacity: 0.25 },
-        { opacity: 1, duration: 0.25, ease: "power1.out" },
-      );
-    };
-
-    const counter = { value: 0 };
-    const tl = gsap.timeline();
-
-    tl.to(progress, { width: "100%", duration: 1.3, ease: "power2.inOut" }, 0);
-
-    if (pctEl) {
-      tl.to(
-        counter,
-        {
-          value: 100,
-          duration: 1.3,
-          ease: "power2.inOut",
-          onUpdate: () => {
-            pctEl.textContent = `${Math.round(counter.value)}%`;
+    gsap.to(progress, {
+      width: "100%",
+      duration: 1.4,
+      ease: "power2.inOut",
+      onComplete: () => {
+        gsap.to(preloader, {
+          opacity: 0,
+          duration: 0.6,
+          ease: "power2.out",
+          onComplete: () => {
+            preloader.style.display = "none";
+            gsap.set(preloader, { clearProps: "opacity" });
+            this.initHeroAnimations();
+            this.initScrollAnimations();
           },
-        },
-        0,
-      );
-    }
-
-    tl.call(() => setStatus("Loading assets"), null, 0.42);
-    tl.call(() => setStatus("Building 3D scene"), null, 0.82);
-    tl.call(() => setStatus("Ready"), null, 1.12);
-
-    tl.to(
-      [content, fx, ...corners],
-      { opacity: 0, y: -14, duration: 0.36, ease: "power2.out" },
-      1.42,
-    );
-
-    // Start hero motion while the curtains open, so it feels connected
-    tl.call(() => this.initHeroAnimations(), null, 1.5);
-
-    tl.to(
-      curtainLeft,
-      { xPercent: -100, duration: 0.8, ease: "power4.inOut" },
-      1.52,
-    );
-    tl.to(
-      curtainRight,
-      { xPercent: 100, duration: 0.8, ease: "power4.inOut" },
-      1.52,
-    );
-
-    tl.set(preloader, { display: "none" });
-    tl.call(() => this.initScrollAnimations());
+        });
+      },
+    });
   }
 
   initHeroAnimations() {
