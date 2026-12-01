@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ibrahim-portfolio-wlk9.onrender.com/sitemap.xml
+Sitemap: https://ibrahim-hassan.is-a.dev/sitemap.xml
